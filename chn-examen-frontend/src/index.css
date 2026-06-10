@@ -1,0 +1,364 @@
+/* Importar tipografía moderna Inter desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Reset y caja de tamaño universal */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #0a3d62;
+  --primary-light: #1e3799;
+  --primary-gradient: linear-gradient(135deg, #0a3d62 0%, #3c6382 100%);
+  --accent: #f39c12; /* Oro corporativo */
+  --bg-main: #f5f6fa;
+  --bg-card: #ffffff;
+  --text-dark: #2f3542;
+  --text-muted: #747d8c;
+  --border-color: #f1f2f6;
+  --shadow-sm: 0 2px 5px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(10, 61, 98, 0.05);
+  --shadow-lg: 0 10px 25px rgba(10, 61, 98, 0.08);
+  
+  /* Estados */
+  --color-process: #e67e22;
+  --bg-process: #fef5e7;
+  --color-success: #2ecc71;
+  --bg-success: #e8f8f5;
+  --color-danger: #e74c3c;
+  --bg-danger: #fdeaea;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 🎨 CONTENEDOR DE TARJETAS (CARDS) */
+div[style*="backgroundColor: '#fff'"], 
+div[style*="backgroundColor: 'white'"],
+div[style*="backgroundColor: '#ffffff'"] {
+  background-color: var(--bg-card) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(10, 61, 98, 0.08) !important;
+  box-shadow: var(--shadow-lg) !important;
+  padding: 30px !important;
+  margin-bottom: 30px !important;
+}
+
+/* 🏷️ TÍTULOS GENERALES */
+h1, h2, h3, h4 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--primary) !important;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  font-size: 22px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 12px;
+  margin-top: 35px;
+  margin-bottom: 25px;
+}
+
+/* 🛡️ CORRECCIÓN DE COLORES EN EL ENCABEZADO (HEADER) */
+header h1 {
+  color: #ffffff !important; /* Volver visible el título */
+}
+
+header p {
+  color: #dcdde1 !important; /* Volver visible el subtítulo */
+  opacity: 0.9 !important;
+}
+
+/* 📝 FORMULARIOS E INPUTS */
+input, select, textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  padding: 12px 16px !important;
+  border: 1px solid #ced6e0 !important;
+  border-radius: 8px !important;
+  background-color: #fff;
+  color: var(--text-dark);
+  transition: all 0.2s ease-in-out;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #0a3d62 !important;
+  box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.15) !important;
+}
+
+input:disabled, select:disabled {
+  background-color: #f1f2f6;
+  color: var(--text-muted);
+  cursor: not-allowed;
+  border-color: #ced6e0 !important;
+}
+
+label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #57606f !important;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+/* 🎛️ BOTONES */
+button {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Botón Primario (Azul CHN) */
+button[style*="backgroundColor: '#0a3d62'"],
+button[style*="backgroundColor: '#0A3D62'"],
+button.btn-primary {
+  background: var(--primary-gradient) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(10, 61, 98, 0.35) !important; /* Sombra de color difusa */
+}
+
+button[style*="backgroundColor: '#0a3d62'"]:hover,
+button[style*="backgroundColor: '#0A3D62'"]:hover,
+button.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(10, 61, 98, 0.5) !important;
+}
+
+/* Botón de Éxito (Aprobar / Pagar) */
+button[style*="backgroundColor: '#4cd137'"],
+button[style*="background-color: '#4cd137'"],
+button.btn-success {
+  background: linear-gradient(135deg, #2ecc71, #27ae60) !important;
+  color: white !important;
+  box-shadow: 0 6px 18px rgba(46, 204, 113, 0.35) !important; /* Sombra de color difusa */
+}
+
+button[style*="backgroundColor: '#4cd137'"]:hover,
+button[style*="background-color: '#4cd137'"]:hover,
+button.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(46, 204, 113, 0.5) !important;
+}
+
+/* Botón de Peligro (Eliminar/Rechazar) */
+button[style*="backgroundColor: '#e84118'"],
+button[style*="background-color: '#e84118'"],
+button.btn-danger {
+  background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+  color: white !important;
+  box-shadow: 0 6px 18px rgba(231, 76, 60, 0.35) !important; /* Sombra de color difusa */
+}
+
+button[style*="backgroundColor: '#e84118'"]:hover,
+button[style*="background-color: '#e84118'"]:hover,
+button.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(231, 76, 60, 0.5) !important;
+}
+
+/* 📊 TABLAS / GRID */
+table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin-top: 20px !important;
+  background-color: var(--bg-card) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(10, 61, 98, 0.08) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+table th {
+  background: var(--primary-gradient) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  padding: 18px 20px !important;
+  border: none !important;
+}
+
+table td {
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #f1f2f6 !important;
+  color: var(--text-dark) !important;
+  font-size: 14px !important;
+  vertical-align: middle !important;
+}
+
+table tr:last-child td {
+  border-bottom: none !important;
+}
+
+table tr {
+  transition: all 0.2s ease-in-out;
+}
+
+table tr:hover {
+  background-color: #f8f9fc !important;
+}
+
+/* 🏷️ BADGES / ETIQUETAS DE ESTADO */
+span[style*="backgroundColor: '#f1c40f'"],
+span[style*="backgroundColor: '#4cd137'"],
+span[style*="backgroundColor: '#e84118'"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 12px !important;
+  border-radius: 9999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  text-transform: uppercase !important;
+}
+
+span[style*="backgroundColor: '#f1c40f'"] {
+  background-color: var(--bg-process) !important;
+  color: var(--color-process) !important;
+}
+
+span[style*="backgroundColor: '#4cd137'"] {
+  background-color: var(--bg-success) !important;
+  color: var(--color-success) !important;
+}
+
+span[style*="backgroundColor: '#e84118'"] {
+  background-color: var(--bg-danger) !important;
+  color: var(--color-danger) !important;
+}
+
+/* 📱 NAVEGACIÓN POR PESTAÑAS (TABS) */
+nav {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  gap: 15px;
+}
+
+nav button {
+  border-radius: 0px !important;
+  padding: 18px 24px !important;
+  font-size: 15px !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: #747d8c !important;
+  border-bottom: 4px solid transparent !important;
+}
+
+nav button:hover {
+  color: var(--primary) !important;
+  background-color: #f8fafc !important;
+  transform: none !important;
+}
+
+/* Barra de desplazamiento personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f2f6;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5c6c9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a5a6a9;
+}
+
+/* 🌀 ANIMACIÓN DE CARGA / SPINNER */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* 🏷️ DISEÑO DE ETIQUETAS FLOTANTES (FLOATING LABELS) */
+.floating-group {
+  position: relative;
+  width: 100%;
+}
+
+.floating-group input {
+  width: 100% !important;
+  padding: 22px 16px 8px 16px !important; /* Más espacio arriba para la etiqueta flotante */
+  border: 1px solid #ced6e0 !important;
+  border-radius: 8px !important;
+  background-color: #fff !important;
+  outline: none !important;
+  font-size: 14px !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.floating-group label {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+  transition: all 0.2s ease-in-out !important;
+  color: #747d8c !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  margin-bottom: 0 !important;
+  background: transparent !important;
+}
+
+/* Cuando el campo tiene foco o tiene texto escrito */
+.floating-group input:focus ~ label,
+.floating-group input:not(:placeholder-shown) ~ label {
+  top: 12px !important;
+  transform: translateY(-50%) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--primary) !important;
+}
+
+/* Campos especiales que siempre deben tener etiqueta arriba (tipo fecha o select) */
+.floating-group input[type="date"] ~ label,
+.floating-group select ~ label {
+  top: 12px !important;
+  transform: translateY(-50%) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: var(--primary) !important;
+}
+
+.floating-group input[type="date"] {
+  padding: 22px 16px 8px 16px !important;
+}

@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: chn_database
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Balam.4ever2026!
+      - MSSQL_PID=Developer
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "Balam.4ever2026!", "-C", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: chn_db_init
+    network_mode: "service:sqlserver"
+    volumes:
+      - ./db-init.sh:/usr/config/db-init.sh
+      - ./BD_CHN-Creacion-Base-Datos.sql:/usr/config/BD_CHN-Creacion-Base-Datos.sql
+      - ./BD_CHN-Creacion-Tablas.sql:/usr/config/BD_CHN-Creacion-Tablas.sql
+    entrypoint: /bin/bash /usr/config/db-init.sh
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  backend:
+    build: .
+    container_name: chn_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlserver://sqlserver:1433;databaseName=chn_prestamos;encrypt=true;trustServerCertificate=true;
+      - SPRING_DATASOURCE_USERNAME=sa
+      - SPRING_DATASOURCE_PASSWORD=Balam.4ever2026!
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
+
+  frontend:
+    build: ../chn-examen-frontend
+    container_name: chn_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend

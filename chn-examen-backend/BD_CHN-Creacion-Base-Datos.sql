@@ -1,0 +1,1 @@
+CREATE DATABASE chn_prestamos;
